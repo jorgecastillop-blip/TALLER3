@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Power Grid Homepage</title>
+
+    <style>
+
+        body {
+            margin: 0px;
+            font-family: Arial, sans-serif;
+            background-color: #808080;
+        }
+
+       
+        .encabezado {
+            background-color: #d4a017;
+            text-align: center;
+            padding: 15px;
+        }
+
+        .encabezado h1 {
+            color: white;
+            margin: 0px;
+            font-size: 28px;
+        }
+
+        
+        .navegacion {
+            display: flex;
+            background-color: #d3d3d3;
+            padding: 5px;
+            gap: 5px;
+        }
+
+        .navegacion a {
+            flex: 1;
+            text-align: center;
+            padding: 8px;
+            background-color: white;
+            border: 1px solid #cccccc;
+            text-decoration: none;
+            color: #d4a017;
+            font-size: 14px;
+        }
+
+        .navegacion a:hover {
+            background-color: #d4a017;
+            color: white;
+        }
+
+        
+        .contenedor {
+            display: flex;
+            background-color: #808080;
+            padding: 10px;
+            gap: 8px;
+        }
+
+       
+        .columna {
+            background-color: white;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .columna1 { flex: 1; }
+        .columna2 { flex: 1.5; }
+        .columna3 { flex: 2.5; }
+
+        .columna img {
+            width: 100%;
+        }
+
+        .columna p {
+            font-size: 14px;
+            flex-grow: 1;
+        }
+
+        
+        .boton {
+            display: block;
+            text-align: center;
+            padding: 8px;
+            border: 1px solid #cccccc;
+            background-color: white;
+            text-decoration: none;
+            color: black;
+            font-size: 13px;
+            margin-top: auto;
+        }
+
+        .boton:hover {
+            background-color: #d4a017;
+            color: white;
+        }
+
+        
+        .pie {
+            background-color: #d4a017;
+            text-align: center;
+            padding: 10px;
+            color: white;
+            font-size: 14px;
+        }
+
+    </style>
+</head>
+<body>
+
+    
+    <div class="encabezado">
+        <h1>Power Grid Homepage</h1>
+    </div>
+
+   
+    <div class="navegacion">
+        <a href="#">Home</a>
+        <a href="#">About</a>
+        <a href="#">Blog</a>
+        <a href="#">Careers</a>
+        <a href="#">Contact Us</a>
+    </div>
+
+    
+    <div class="contenedor">
+
+        
+        <div class="columna columna1">
+            <img src="../recursos/imagenes/Captura de pantalla 2026-03-30 120827.png" alt="imagen 1">
+            <p>This is some awesome content that is on the page.</p>
+            <a class="boton" href="#">Go Somewhere</a>
+        </div>
+
+        
+        <div class="columna columna2">
+            <img src="../recursos/imagenes/Captura de pantalla 2026-03-30 121050.png" alt="imagen 2">
+            <p>This is more content than the previous box, but less than the next.</p>
+            <a class="boton" href="#">Click Me</a>
+        </div>
+
+        
+        <div class="columna columna3">
+            <img src="../recursos/imagenes/gggg.png" alt="imagen 3">
+            <p>We have lots of content here to show that content can grow, and everything can be the same size if you use flexbox. Even if this has tons of text, it will line up with the other sections.</p>
+            <a class="boton" href="#">Do Something</a>
+        </div>
+
+    </div>
+
+    
+    <div class="pie">
+        <p>Copyright &copy; 2016</p>
+    </div>
+
+</body>
+</html>

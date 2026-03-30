@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Karma</title>
+
+    <style>
+
+        * {
+            margin: 0px;
+            padding: 0px;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #e0e0e0;
+        }
+
+        /* ======= NAVEGACION ======= */
+        .navegacion {
+            background-color: #1c2a40;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 25px;
+        }
+
+        .navegacion .logo {
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+            text-decoration: none;
+            letter-spacing: 2px;
+        }
+
+        .navegacion .links {
+            display: flex;
+            gap: 5px;
+        }
+
+        .navegacion .links a {
+            color: #aaaaaa;
+            text-decoration: none;
+            font-size: 11px;
+            padding: 5px 10px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+        }
+
+        .navegacion .links a.activo {
+            color: white;
+            border-bottom: 2px solid #3a9ad9;
+        }
+
+        .navegacion .links a:hover {
+            color: white;
+        }
+
+        .navegacion .links a .icono {
+            font-size: 14px;
+        }
+
+        /* ======= BANNER ======= */
+        .banner {
+            position: relative;
+            width: 100%;
+        }
+
+        .banner img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .banner .flechaIzq {
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: white;
+            font-size: 30px;
+            cursor: pointer;
+            background-color: rgba(0,0,0,0.3);
+            padding: 5px 10px;
+        }
+
+        .banner .flechaDer {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: white;
+            font-size: 30px;
+            cursor: pointer;
+            background-color: rgba(0,0,0,0.3);
+            padding: 5px 10px;
+        }
+
+        .banner .textoBanner {
+            background-color: #c0392b;
+            color: white;
+            padding: 8px 20px;
+            font-size: 12px;
+        }
+
+        .banner .puntos {
+            background-color: #f0f0f0;
+            text-align: center;
+            padding: 8px;
+        }
+
+        .banner .puntos span {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: #bbbbbb;
+            margin: 0px 3px;
+        }
+
+        .banner .puntos span.activo {
+            background-color: #3a9ad9;
+        }
+
+        /* ======= ABOUT US ======= */
+        .aboutUs {
+            display: flex;
+            background-color: #f0f0f0;
+            padding: 25px;
+            gap: 20px;
+            align-items: stretch;
+        }
+
+        .aboutUs .cajaAzul {
+            background-color: #3a9ad9;
+            color: white;
+            font-size: 26px;
+            font-weight: bold;
+            min-width: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .aboutUs .contenido {
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+            flex: 1;
+        }
+
+        .aboutUs .contenido .fotoPersona {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .aboutUs .contenido .fotoPersona img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 3px solid #3a9ad9;
+        }
+
+        .aboutUs .contenido .fotoPersona .nombre {
+            font-size: 11px;
+            font-weight: bold;
+            margin-top: 5px;
+            color: #333;
+        }
+
+        .aboutUs .contenido .texto p {
+            font-size: 12px;
+            color: #555555;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        /* ======= OUR TEAM ======= */
+        .ourTeam {
+            display: flex;
+            background-color: #d8d8d8;
+            padding: 25px;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .ourTeam .fotos {
+            display: flex;
+            gap: 25px;
+            flex: 1;
+        }
+
+        .ourTeam .fotos .persona {
+            text-align: center;
+        }
+
+        .ourTeam .fotos .persona img {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            border: 3px solid white;
+        }
+
+        .ourTeam .fotos .persona .nombre {
+            font-weight: bold;
+            font-size: 12px;
+            margin-top: 6px;
+            color: #333;
+        }
+
+        .ourTeam .fotos .persona .cargo {
+            font-size: 11px;
+            color: #777777;
+        }
+
+        .ourTeam .cajaAzul {
+            background-color: #3a9ad9;
+            color: white;
+            font-size: 26px;
+            font-weight: bold;
+            min-width: 220px;
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ======= SERVICES ======= */
+        .services {
+            display: flex;
+            background-color: #e8a020;
+            padding: 25px;
+            gap: 0px;
+            align-items: stretch;
+        }
+
+        .services .cajaAmarilla {
+            background-color: #e8a020;
+            color: white;
+            font-size: 26px;
+            font-weight: bold;
+            min-width: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        /* columna de iconos en el medio */
+        .services .columnaIconos {
+            display: flex;
+            flex-direction: column;
+            gap: 0px;
+        }
+
+        .services .columnaIconos .icono {
+            background-color: #1c2a40;
+            color: white;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            border-bottom: 1px solid #e8a020;
+        }
+
+        /* columna de textos a la derecha */
+        .services .columnaTextos {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            flex: 1;
+            margin-left: 15px;
+        }
+
+        .services .columnaTextos .textoServicio h4 {
+            font-size: 13px;
+            margin-bottom: 3px;
+            color: white;
+        }
+
+        .services .columnaTextos .textoServicio p {
+            font-size: 11px;
+            color: white;
+            line-height: 1.5;
+        }
+
+    </style>
+</head>
+<body>
+
+    
+    <div class="navegacion">
+        <a class="logo" href="#">KARMA</a>
+        <div class="links">
+            <a href="#" class="activo">
+                <span class="icono">&#8962;</span>
+                HOME
+            </a>
+            <a href="#">
+                <span class="icono">&#128100;</span>
+                ABOUT US
+            </a>
+            <a href="#">
+                <span class="icono">&#9881;</span>
+                SERVICES
+            </a>
+            <a href="#">
+                <span class="icono">&#128247;</span>
+                PORTFOLIO
+            </a>
+            <a href="#">
+                <span class="icono">&#9998;</span>
+                BLOG
+            </a>
+            <a href="#">
+                <span class="icono">&#9993;</span>
+                CONTACT
+            </a>
+        </div>
+    </div>
+
+    
+    <div class="banner">
+        <img src="../recursos/imagenes/OIP.webp" alt="banner principal">
+        <span class="flechaIzq">&#10094;</span>
+        <span class="flechaDer">&#10095;</span>
+        <div class="textoBanner">
+            Quisque gravida ac nat nunc ultrices blandit tincidunt magna vitae feugiat tincidunt. Donec elit arcu, scelerisque quis sagittis vitae, porttitor at velit.
+        </div>
+        <div class="puntos">
+            <span class="activo"></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+
+   
+    <div class="aboutUs">
+        <div class="cajaAzul">ABOUT US</div>
+        <div class="contenido">
+            <div class="fotoPersona">
+                <img src="../recursos/imagenes/w1.webp" alt="Linda CEO">
+                <span class="nombre">Linda CEO</span>
+            </div>
+            <div class="texto">
+                <p>Karma is the HTML5 template based on Bootstrap Responsive Framework. Feel free to use the layout for any website.</p>
+                <p>Vestibulum ac sem hendrerit et nibh justo, eu elementum erat diam vulputate enim adipiscing. Quisque venenatis. Nullam nam arcu molestie, tristique libero si ut, lacinia dolor.</p>
+                <p>Integer hendrerit nibh ut aliquam tincidunt. Duis auctor congue arcu eget congue. Vestibulum tristique adipiscing adipiscing elit, non porttitor sed viverra quis.</p>
+            </div>
+        </div>
+    </div>
+
+    
+    <div class="ourTeam">
+        <div class="fotos">
+            <div class="persona">
+                <img src="../recursos/imagenes/w2.webp" alt="Nancy">
+                <p class="nombre">Nancy</p>
+                <p class="cargo">Manager</p>
+            </div>
+            <div class="persona">
+                <img src="../recursos/imagenes/w3.webp" alt="Mary">
+                <p class="nombre">Mary</p>
+                <p class="cargo">Designer</p>
+            </div>
+            <div class="persona">
+                <img src="../recursos/imagenes/w4.webp" alt="Helen">
+                <p class="nombre">Helen</p>
+                <p class="cargo">Artist</p>
+            </div>
+        </div>
+        <div class="cajaAzul">OUR TEAM</div>
+    </div>
+
+   
+    <div class="services">
+        <div class="cajaAmarilla">SERVICES</div>
+
+       
+        <div class="columnaIconos">
+            <div class="icono">&#9998;</div>
+            <div class="icono">&#9881;</div>
+            <div class="icono">&#128200;</div>
+        </div>
+
+        
+        <div class="columnaTextos">
+            <div class="textoServicio">
+                <h4>Web Design</h4>
+                <p>Donec vehicula iaculis ac elit lorem adipiscing. Pellentesque amet lorem auctor sem adipiscing. Vivamus et Donec vehicula lorem ipsum dolor sit amet, non adipiscing vehicula.</p>
+            </div>
+            <div class="textoServicio">
+                <h4>Development</h4>
+                <p>Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque vehicula sapien nec risus fermentum vitae tincidunt nulla varius aliquet lorem ipsum dolor.</p>
+            </div>
+            <div class="textoServicio">
+                <h4>Marketing</h4>
+                <p>Pellentesque habitant morbi tristique senectus et netus malesuada fames turpis egestas proin pharetra nostra lorem ipsum dolor amet.</p>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

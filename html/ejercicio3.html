@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pagina Principal</title>
+
+    <style>
+
+        * {
+            margin: 0px;
+            padding: 0px;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: white;
+            padding: 15px;
+        }
+
+        
+        .navegacion {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #cccccc;
+        }
+
+        .navegacion .links {
+            display: flex;
+            gap: 5px;
+        }
+
+        .navegacion .links a {
+            color: #0000cc;
+            text-decoration: underline;
+            font-size: 14px;
+            padding: 0px 8px;
+            border-right: 1px solid #cccccc;
+        }
+
+        .navegacion .links a:last-child {
+            border-right: none;
+        }
+
+        .navegacion .buscador {
+            border: 1px solid #cccccc;
+            border-radius: 15px;
+            padding: 4px 12px;
+            font-size: 13px;
+            color: #999999;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+       
+        .contenido {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        
+        .columnaIzquierda {
+            width: 35%;
+            border: 1px solid #333333;
+            padding: 10px;
+            position: relative;
+        }
+
+        .columnaIzquierda .groupName {
+            position: absolute;
+            top: -10px;
+            left: 10px;
+            background-color: white;
+            padding: 0px 5px;
+            font-size: 13px;
+            color: #333333;
+        }
+
+        .columnaIzquierda img {
+            width: 100%;
+        }
+
+        .columnaIzquierda p {
+            font-size: 12px;
+            color: #333333;
+            line-height: 1.6;
+            margin-top: 10px;
+        }
+
+       
+        .columnaCentral {
+            width: 38%;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .columnaCentral .filaSuperior {
+            display: flex;
+            gap: 10px;
+        }
+
+        .columnaCentral .filaSuperior .placeholder {
+            background-color: #e0e0e0;
+            height: 60px;
+            flex: 1;
+        }
+
+        .columnaCentral .bloqueVideo {
+            background-color: #f5f5f5;
+            padding: 10px;
+        }
+
+        .columnaCentral .bloqueVideo img {
+            width: 100%;
+        }
+
+        .columnaCentral .bloqueVideo p {
+            font-size: 12px;
+            color: #333333;
+            line-height: 1.6;
+            margin-top: 8px;
+        }
+
+        .columnaCentral .filaInferior {
+            display: flex;
+            gap: 10px;
+        }
+
+        .columnaCentral .filaInferior .placeholder {
+            background-color: #e0e0e0;
+            height: 80px;
+            flex: 1;
+        }
+
+        
+        .columnaDerecha {
+            width: 27%;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .columnaDerecha img {
+            width: 100%;
+        }
+
+    </style>
+</head>
+<body>
+
+    
+    <div class="navegacion">
+        <div class="links">
+            <a href="#">Archική</a>
+            <a href="#">Προκήρυξη</a>
+            <a href="#">Πληροφορίες</a>
+            <a href="#">Συμμετοχη</a>
+            <a href="#">Εγγραφή</a>
+            <a href="#">Εκδρομή</a>
+        </div>
+        <div class="buscador">
+            &#128269; search
+        </div>
+    </div>
+
+    
+    <div class="contenido">
+
+        
+        <div class="columnaIzquierda">
+            <span class="groupName">Group Name</span>
+            <img src="https://placehold.co/350x250" alt="imagen principal">
+            <p>Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque vehicula sapien nec risus fermentum vitae tincidunt nulla varius aliquet. Nulla facilisi etiam imperdiet imperdiet orci nunc nisi feugiat.</p>
+            <p>Vestibulum ante ipsum primis faucibus orci luctus ultrices posuere cubilia curae. Mauris viverra diam vitae quam. Fusce convallis metus id felis luctus adipiscing donec pede justo fringilla vel aliquet nec arcu.</p>
+            <p>Curabitur pretium tincidunt lacus nulla mauris accumsan nulla facilisi. Etiam imperdiet imperdiet orci nunc nisi feugiat lorem ipsum dolor sit amet consectetur.</p>
+        </div>
+
+        
+        <div class="columnaCentral">
+
+            
+            <div class="filaSuperior">
+                <div class="placeholder"></div>
+                <div class="placeholder"></div>
+            </div>
+
+            
+            <div class="bloqueVideo">
+                <img src="https://placehold.co/350x200" alt="imagen central">
+                <p>Lorem ipsum dolor sit amet consectetur adipiscing elit. Pellentesque habitant morbi tristique senectus et netus malesuada fames turpis egestas proin pharetra nostra.</p>
+            </div>
+
+          
+            <div class="filaInferior">
+                <div class="placeholder"></div>
+                <div class="placeholder"></div>
+            </div>
+
+        </div>
+
+       <!--aqui colque placeholds para el bosquejo de imagenes-->
+        <div class="columnaDerecha">
+            <img src="https://placehold.co/200x100" alt="imagen derecha 1">
+            <img src="https://placehold.co/200x100" alt="imagen derecha 2">
+            <img src="https://placehold.co/200x100" alt="imagen derecha 3">
+            <img src="https://placehold.co/200x100" alt="imagen derecha 4">
+            <img src="https://placehold.co/200x100" alt="imagen derecha 5">
+            <img src="https://placehold.co/200x100" alt="imagen derecha 6">
+        </div>
+
+    </div>
+
+</body>
+</html>
